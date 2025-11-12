@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💌 هدية غرامية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="love letter 2.css" />
+  <style>
+    body {
+      font-family: 'Amiri', serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter .words {
+      font-family: 'Amiri', serif !important;
+      font-size: 4vw; /* حجم نص متجاوب */
+      line-height: 1.5;
+      text-align: center;
+      word-wrap: break-word;
+    }
+
+    #surpriseVideo {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 640px;
+      height: auto;
+      z-index: 9999;
+    }
+
+    .envlope-wrapper {
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .reset {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 4vw; /* متجاوب */
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .letter .words {
+        font-size: 18px;
+      }
+      button {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+ <audio id="backgroundMusic" loop>
+  <source src="music.mp3" type="audio/mpeg"> <!-- متوافق مع جميع المتصفحات -->
+  <source src="music.m4a" type="audio/mp4"> <!-- للـ iOS إذا لم يعمل MP3 -->
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+
+
+
+  <div class="envlope-wrapper">
+    <div id="envelope" class="close">
+      <div class="front flap"></div>
+      <div class="front pocket"></div>
+      <div class="letter">
+        <div class="words line1">نغومتي</div>
+        <div class="words line2">لا السيف يفعل بي ما أنت فاعلة</div>
+        <div class="words line3">ولا لقاء عدوي مثل لقياك</div>
+        <div class="words line4">كل عام وأنت بخير، بحبك</div>
+      </div>
+      <div class="hearts">
+        <div class="heart a1"></div>
+        <div class="heart a2"></div>
+        <div class="heart a3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reset">
+    <button id="open">Open</button>
+    <button id="reset">Close</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="love letter 2.js"></script>
+  <script>
+    const music = document.getElementById("backgroundMusic");
+    const video = document.getElementById("surpriseVideo");
+    const openButton = document.getElementById("open");
+    const resetButton = document.getElementById("reset");
+    let openCount = 0;
+
+    openButton.addEventListener("click", function() {
+      openCount++;
+      $('#envelope').removeClass('close').addClass('open');
+
+      // تشغيل الموسيقى
+      music.play().catch(err => console.log("الموسيقى لم تشتغل:", err));
+
+      // إذا وصلنا للضغط الرابع
+      if(openCount >= 4){
+        openCount = 0;
+        window.location.href = "video.html";
+      }
+    });
+
+    resetButton.addEventListener("click", function() {
+      music.pause();
+      music.currentTime = 0;
+      $('#envelope').removeClass('open').addClass('close');
+    });
+  </script>
+</body>
+</html>
